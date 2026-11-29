@@ -2,8 +2,6 @@
 
 Full-stack SaaS for landing-page A/B experimentation powered by **real Flagsmith multivariate flags and Experimentation APIs**. Create pages, generate variants, launch experiments on the same Flagsmith flag, track deduplicated visitor events, read Flagsmith-sourced results, and roll out a winner only after explicit confirmation.
 
-> Research gate completed first: [`docs/FLAGSMITH_NOTES.md`](docs/FLAGSMITH_NOTES.md). No Flagsmith endpoint or SDK method in this repository was invented.
-
 ---
 
 ## Stack
@@ -169,25 +167,3 @@ grep -R "FLAGSMITH_API_TOKEN\|Api-Key" frontend/dist || echo "No server secrets 
 Flagsmith tests are explicitly split: mocked tests always run; the real integration test skips unless `FLAGSMITH_MODE=real` plus credentials are present. Test output states which path ran.
 
 ---
-
-## Deploy
-
-### Render
-
-`render.yaml` defines the managed Postgres, backend web service (`alembic upgrade head && uvicorn ...`), and static web service. Set the `sync: false` env vars in the Render dashboard, including `OLLAMA_BASE_URL` pointing to a reachable Ollama server (never `localhost`). Never put `FLAGSMITH_API_TOKEN` in `vercel.json` or Vercel env vars.
-
-### Vercel
-
-`vercel.json` builds `frontend/` with Vite and publishes `frontend/dist`. Set only public `VITE_API_URL` and `VITE_FLAGSMITH_ENVIRONMENT_KEY` in Vercel. SPA rewrites are included.
-
----
-
-## Demo
-
-See [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) for a 3-minute hackathon script, including two visitor IDs receiving different variants and the explicit winner-confirmation step.
-
----
-
-## Verification record
-
-Milestone-by-milestone command evidence is in [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Nothing is marked verified without command output. Local mock-mode verification is complete; real Flagsmith and deployment remain blocked on owner credentials/approval.
