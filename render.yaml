@@ -1,0 +1,62 @@
+databases:
+  - name: convertx-db
+    plan: starter
+    databaseName: convertx
+    user: convertx
+
+services:
+  - type: web
+    name: convertx-api
+    runtime: python3
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: convertx-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: ENVIRONMENT
+        value: production
+      - key: FLAGSMITH_MODE
+        value: real
+      - key: FLAGSMITH_API_TOKEN
+        sync: false
+      - key: FLAGSMITH_PROJECT_ID
+        sync: false
+      - key: FLAGSMITH_ENVIRONMENT_KEY
+        sync: false
+      - key: FLAGSMITH_ENVIRONMENT_ID
+        sync: false
+      - key: FLAGSMITH_DASHBOARD_URL
+        value: https://app.flagsmith.com
+      - key: LLM_PROVIDER
+        value: ollama
+      # Set this to a reachable Ollama server; localhost will not work on Render.
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: OLLAMA_MODEL
+        value: llama3.2
+      - key: OLLAMA_TIMEOUT_SECONDS
+        value: "120"
+
+  - type: static
+    name: convertx-web
+    runtime: static
+    plan: starter
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_FLAGSMITH_ENVIRONMENT_KEY
+        sync: false

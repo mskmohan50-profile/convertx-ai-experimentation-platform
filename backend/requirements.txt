@@ -1,0 +1,25 @@
+# Core web framework
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+
+# Data validation and settings
+pydantic>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+email-validator>=2.2,<3.0  # required for pydantic EmailStr
+
+# Database and migrations
+SQLAlchemy>=2.0.36,<3.0
+alembic>=1.14,<2.0
+psycopg[binary]>=3.2,<4.0  # PostgreSQL driver for production
+
+# Auth
+PyJWT>=2.10,<3.0  # JWT encoding/decoding
+passlib[bcrypt]>=1.7.4,<2.0  # password hashing abstraction
+bcrypt>=4.0.1,<4.1  # pinned for passlib 1.7.x compatibility
+
+# HTTP client for Flagsmith/Ollama
+httpx>=0.28,<1.0
+python-multipart>=0.0.9,<1.0  # required by FastAPI file uploads
+
+# Testing
+pytest>=8.3,<9.0

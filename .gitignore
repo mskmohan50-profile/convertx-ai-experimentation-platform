@@ -1,0 +1,31 @@
+# Secrets and local env files
+.env
+backend/.env
+frontend/.env
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Data / OS
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
